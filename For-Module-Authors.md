@@ -32,4 +32,4 @@ Changing these breaks the entries:
 - Dxcufgb's lively tokens (`dxcufgbs-lively-tokens`): `api.open()`, its `playersCanUse` setting, and it hides its `.dxlt-hud` button.
 - Dxcufgb's damage dice trails (`dxcufgbs-dice-trails`): `api.open()`.
 - Dxcufgb's token follower (`dxcufgbs-token-follower`): `api.follow(follower, leader)`, `api.stop(follower)` (token documents) and the token flag `flags["dxcufgbs-token-follower"].leader` (`{ tokenId, sceneId, name }`).
-- Rideable (`Rideable`): `api.RideableFlags.isRiddenby(mount, rider)`, `game.Rideable.ToggleMount(riders, mount)`, the token flag `flags.Rideable.issetRideableFlag`, and it hides Rideable's `[data-action="mount"]` button.
+- Rideable (`Rideable`): `api.RideableFlags.isRiddenby(mount, rider)` (and `api.RideableFlags.TokenisRideable` must exist), `game.Rideable.ToggleMount(riders, mount)`, the token flag `flags.Rideable.issetRideableFlag`, in PF2e its `RideableTag` setting, and it hides Rideable's `[data-action="mount"]` button.
