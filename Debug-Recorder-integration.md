@@ -20,9 +20,9 @@ This integration is optional and records only counts, true/false values and fixe
 **Breadcrumbs**
 
 - `hud.render` (enabled, newToken, selected), `hud.close`
-- `menu.build` (HUD and integration counts, guest, openSub), `menu.empty`
+- `menu.build` (HUD and integration counts, guest, openSub), `menu.empty` (guest)
 - `menu.entry`: the source `hud` / `integration`, the HUD `data-action` id, right-click
 - `menu.sub.open`: sub, children, statuses, filter
 - `palette.status` and `palette.statusFailed` (overlay), `palette.press` (status, right-click, action)
 - `guest.open`; `guest.close`, with the reason `hudOpened` / `tokenChanged` / `tokenDeleted` / `canvasTearDown` / `clickOutside` / `escape` / `reopen`; `guest.skip`, with the reason `noEntries` / `noHudLayer`
-- `integration.call` and `integration.callFailed`: the integration `lively` / `trails` / `follow` / `ride`, and the op; `integration.fail`: the integration
+- `integration.call` and `integration.callFailed`: the integration `lively` / `trails` / `follow` / `ride`, and the op (`callFailed` also the error type, never its message); `integration.fail`: the integration and the error type
