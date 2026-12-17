@@ -47,7 +47,8 @@ Hooks.on("dxcufgbs-token-context-menu.entries", (token, entries, { guest, select
 - **`guest`:** `true` in the players' menu on a token the user doesn't own. That menu shows nothing else of the token, so check what the player may do before you add an entry there.
 - **`selected`:** the `TokenDocument`s the user had selected *before* right-clicking (right-clicking selects the clicked token and drops the others). Use it to decide which of the user's tokens acts.
 - An entry needs a `label` and a `run` function, or it is left out.
-- **Players' menu:** a player right-clicking a token they don't own gets the menu when any entry is added for it (and they have a token of their own on that scene), not only for Follow or Ride.
+- **Players' menu:** a player right-clicking a token they don't own gets the menu when any entry is added for it, even with no token of their own on the scene (Follow and Ride still need one).
+- **One entry at a time:** an entry whose `label` or `icon` throws is left out; the others still show.
 - **Failures:** an error in your hook or in `run` is logged and shown as a notification; it never breaks the menu.
 - **Example:** Dxcufgb's Combat Suite adds **Pick up the Torch** (or Candle, Lamp, …) on a light that was set down, an actor-less token no player owns.
 ## What it uses from the optional modules
