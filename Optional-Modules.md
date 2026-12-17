@@ -20,7 +20,7 @@ None of these are needed. When one is installed and active, the menu gets extra 
 
 ## Players on tokens they don't own
 
-**Players on tokens they don't own:** right-click the token to get a small menu with only **Follow this token** / **Ride** (when you have a token of your own on that scene). It shows nothing else of the token (no name, bars, HP or effects).
+**Players on tokens they don't own:** right-click the token to get a small menu with only **Follow this token** / **Ride** and entries other modules add for such tokens (Dxcufgb's Combat Suite: **Pick up** on a torch that was set down), when you have a token of your own on that scene. It shows nothing else of the token (no name, bars, HP or effects).
 
 ## Who follows or rides
 

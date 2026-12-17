@@ -1,6 +1,9 @@
 # For module authors
 
-There is no API and no hooks to call: the menu is built from the Token HUD itself. A button you add to the Token HUD shows up in the menu by itself, and it still gets the clicks.
+There are two ways to get an entry into the menu:
+
+- **A Token HUD button** (below): the menu is built from the Token HUD itself, so a button you add there shows up in the menu by itself and still gets the clicks. Only on tokens the user owns.
+- **The entries hook** ([further down](#adding-entries-with-the-hook)): push an entry from code. It also reaches the players' menu on tokens they don't own, which has no HUD.
 
 ```js
 Hooks.on("renderTokenHUD", (hud, html) => {
@@ -23,8 +26,30 @@ Hooks.on("renderTokenHUD", (hud, html) => {
 - **State:** the `active` class on the button highlights the entry; toggle it and the menu follows. A button with the `hidden` attribute or `style.display = "none"` gets no entry.
 - **Sub-menus:** a button with `data-palette="key"` opens the HUD element `.palette[data-palette="key"]` as a sub-menu. Its items are the `[data-action]`, `[data-status-id]`, `.effect-control` and `.control-icon` elements in it; items with `data-status-id` are toggled with `actor.toggleStatusEffect(id, { overlay })` instead of clicked. More than 12 items get a filter box.
 - **Timing:** buttons added or removed after the HUD rendered are picked up too (the menu watches the columns).
-- Entries come in the order of the HUD's buttons, followed by the entries for the [optional modules](Optional-Modules). The players' menu on tokens they don't own shows no HUD buttons.
+- Entries come in the order of the HUD's buttons, followed by the entries for the [optional modules](Optional-Modules), then those added through the hook. The players' menu on tokens they don't own shows no HUD buttons.
 
+## Adding entries with the hook
+
+From version 1.3.0 the menu calls the hook `dxcufgbs-token-context-menu.entries` each time it is built. Push your entries into the list:
+
+```js
+Hooks.on("dxcufgbs-token-context-menu.entries", (token, entries, { guest, selected }) => {
+  if (!token.document.getFlag("my-module", "torch")) return;
+  entries.push({
+    label: "Pick up the Torch",          // the entry's text (localize it yourself)
+    icon: "fa-solid fa-hand",            // a Font Awesome class; default fa-solid fa-hand
+    run: async () => { /* … */ }         // called on click; may be async
+  });
+});
+```
+
+- **`token`:** the right-clicked `Token` (the placeable; its document is `token.document`).
+- **`guest`:** `true` in the players' menu on a token the user doesn't own. That menu shows nothing else of the token, so check what the player may do before you add an entry there.
+- **`selected`:** the `TokenDocument`s the user had selected *before* right-clicking (right-clicking selects the clicked token and drops the others). Use it to decide which of the user's tokens acts.
+- An entry needs a `label` and a `run` function, or it is left out.
+- **Players' menu:** a player right-clicking a token they don't own gets the menu when any entry is added for it (and they have a token of their own on that scene), not only for Follow or Ride.
+- **Failures:** an error in your hook or in `run` is logged and shown as a notification; it never breaks the menu.
+- **Example:** Dxcufgb's Combat Suite adds **Pick up the Torch** (or Candle, Lamp, …) on a light that was set down, an actor-less token no player owns.
 ## What it uses from the optional modules
 
 Changing these breaks the entries:
